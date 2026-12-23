@@ -35,7 +35,8 @@ h2{font-size:clamp(2.6rem,13vw,3.8rem);line-height:1.05;letter-spacing:.06em}
 .ville{font-size:1.7rem;font-weight:600;letter-spacing:.2em}
 .petit{font-size:1rem;color:#cfc6b6}
 .souche{width:100%;border-top:2px dashed #d9b36a88;padding-top:.8rem}
-@media(prefers-reduced-motion:reduce){.l,#billet.on{animation-duration:.01s;animation-delay:0s}#billet::after{display:none}}
+#lettre .l{animation-duration:.7s}
+@media(prefers-reduced-motion:reduce){#lettre .l,.l,#billet.on{animation-duration:.01s;animation-delay:0s}#billet::after{display:none}}
 </style>
 </head>
 <body>
@@ -43,11 +44,11 @@ h2{font-size:clamp(2.6rem,13vw,3.8rem);line-height:1.05;letter-spacing:.06em}
 
 <section id="lettre">
 <h1 class="l" style="--d:.2s">Mon frère,</h1>
-<p class="l" style="--d:.7s">Cette année, je ne voulais pas t’offrir un objet qu’on range dans un tiroir.</p>
-<p class="l" style="--d:1.6s">Je voulais t’offrir un soir. Un de ceux dont on reparle encore des années après.</p>
-<p class="l" style="--d:2.5s">Il faudra être patient. Mais les plus belles expéditions se préparent longtemps à l’avance.</p>
-<p class="l" style="--d:3.4s">Joyeux Noël. Pour celles et ceux qui viendront après… et surtout pour nous deux.</p>
-<button class="l" style="--d:4.2s" id="ouvrir">Découvrir mon cadeau</button>
+<p class="l" style="--d:.5s">Cette année, je ne voulais pas t’offrir un objet qu’on range dans un tiroir.</p>
+<p class="l" style="--d:1.1s">Je voulais t’offrir un soir. Un de ceux dont on reparle encore des années après.</p>
+<p class="l" style="--d:1.7s">Il faudra être patient. Mais les plus belles expéditions se préparent longtemps à l’avance.</p>
+<p class="l" style="--d:2.3s">Joyeux Noël. Pour celles et ceux qui viendront après… et surtout pour nous deux.</p>
+<button class="l" style="--d:2.9s" id="ouvrir">Découvrir mon cadeau</button>
 </section>
 
 <section id="scene" hidden>
