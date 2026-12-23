@@ -17,14 +17,14 @@ section{min-height:100%;display:flex;flex-direction:column;align-items:center;ju
 h1,h2{font-family:Italiana,Georgia,serif;font-weight:400;color:var(--or)}
 h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.2}
 p{max-width:32rem}
-.l{opacity:0;animation:encre 1.8s forwards;animation-delay:var(--d)}
+.l{opacity:0;animation:encre 1s forwards;animation-delay:var(--d)}
 @keyframes encre{from{opacity:0;filter:blur(8px);transform:translateY(8px)}to{opacity:1;filter:none;transform:none}}
 button{font:600 1.15rem "Cormorant Garamond",Georgia,serif;color:var(--ivoire);background:linear-gradient(#a3243b,#6d1428);border:1px solid var(--or);outline:1px solid var(--or);outline-offset:4px;padding:.8rem 2rem;cursor:pointer;margin-top:.6rem}
 button:hover{filter:brightness(1.2)}
 button:focus-visible{outline:3px solid var(--ivoire)}
 #scene{perspective:1200px}
 #billet{width:min(100%,25rem);padding:.6rem;border:1px solid var(--or);background:linear-gradient(160deg,var(--encre),#0a0f1e 65%,#3a1426);box-shadow:0 0 70px #d9b36a55;opacity:0;transition:transform .2s;position:relative;overflow:hidden}
-#billet.on{animation:devoile 3.2s cubic-bezier(.3,.7,.2,1) forwards}
+#billet.on{animation:devoile 2s cubic-bezier(.3,.7,.2,1) forwards}
 @keyframes devoile{0%{opacity:0;clip-path:inset(50% 50%);filter:brightness(5)}30%{opacity:1;clip-path:inset(49.6% 0)}100%{opacity:1;clip-path:inset(0 0);filter:brightness(1)}}
 #billet::after{content:"";position:absolute;inset:-50%;background:linear-gradient(110deg,transparent 45%,#ffe7b044 50%,transparent 55%);transform:translateX(-70%);animation:reflet 5s 3s infinite;pointer-events:none}
 @keyframes reflet{60%,100%{transform:translateX(70%)}}
@@ -42,25 +42,25 @@ h2{font-size:clamp(2.6rem,13vw,3.8rem);line-height:1.05;letter-spacing:.06em}
 <canvas id="c" aria-hidden="true"></canvas>
 
 <section id="lettre">
-<h1 class="l" style="--d:.3s">Mon frère,</h1>
-<p class="l" style="--d:1.8s">Cette année, je ne voulais pas t’offrir un objet qu’on range dans un tiroir.</p>
-<p class="l" style="--d:4s">Je voulais t’offrir un soir. Un de ceux dont on reparle encore des années après.</p>
-<p class="l" style="--d:6.2s">Il faudra être patient. Mais les plus belles expéditions se préparent longtemps à l’avance.</p>
-<p class="l" style="--d:8.4s">Joyeux Noël. Pour celles et ceux qui viendront après… et surtout pour nous deux.</p>
-<button class="l" style="--d:10s" id="ouvrir">Découvrir mon cadeau</button>
+<h1 class="l" style="--d:.2s">Mon frère,</h1>
+<p class="l" style="--d:.7s">Cette année, je ne voulais pas t’offrir un objet qu’on range dans un tiroir.</p>
+<p class="l" style="--d:1.6s">Je voulais t’offrir un soir. Un de ceux dont on reparle encore des années après.</p>
+<p class="l" style="--d:2.5s">Il faudra être patient. Mais les plus belles expéditions se préparent longtemps à l’avance.</p>
+<p class="l" style="--d:3.4s">Joyeux Noël. Pour celles et ceux qui viendront après… et surtout pour nous deux.</p>
+<button class="l" style="--d:4.2s" id="ouvrir">Découvrir mon cadeau</button>
 </section>
 
 <section id="scene" hidden>
 <div id="billet"><div class="cadre">
-<p class="l" style="--d:2.6s">Ton cadeau : des places pour</p>
-<h2 class="l" style="--d:3.3s">CLAIR OBSCUR</h2>
-<p class="l sous" style="--d:4.2s">Le dernier concert</p>
-<p class="l date" style="--d:5.1s">29 juillet 2028</p>
-<p class="l ville" style="--d:6s">PARIS</p>
-<p class="l petit" style="--d:6.6s">Stade de France, Saint-Denis</p>
-<p class="l souche" style="--d:7.4s">Et j’y serai avec toi.</p>
+<p class="l" style="--d:1.2s">Ton cadeau : des places pour</p>
+<h2 class="l" style="--d:1.6s">CLAIR OBSCUR</h2>
+<p class="l sous" style="--d:2s">Le dernier concert</p>
+<p class="l date" style="--d:2.4s">29 juillet 2028</p>
+<p class="l ville" style="--d:2.8s">PARIS</p>
+<p class="l petit" style="--d:3.1s">Stade de France, Saint-Denis</p>
+<p class="l souche" style="--d:3.5s">Et j’y serai avec toi.</p>
 </div></div>
-<button class="l" style="--d:8.6s" id="revoir">Revivre la surprise</button>
+<button class="l" style="--d:4s" id="revoir">Revivre la surprise</button>
 </section>
 
 <script>
@@ -95,7 +95,7 @@ function reveler(){
  $('lettre').hidden=true;$('scene').hidden=false;scrollTo(0,0);
  const b=$('billet');b.classList.remove('on');void b.offsetWidth;b.classList.add('on');
  minuteurs.forEach(clearTimeout);
- minuteurs=[[0,90],[900,260],[3300,160],[6000,120]].map(([t,n])=>setTimeout(eclat,t,n));
+ minuteurs=[[0,90],[600,260],[1800,160],[3000,120]].map(([t,n])=>setTimeout(eclat,t,n));
 }
 $('ouvrir').onclick=reveler;
 $('revoir').onclick=()=>{$('scene').hidden=true;reveler()};
