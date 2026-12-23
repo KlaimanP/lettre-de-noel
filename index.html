@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Une lettre pour toi</title>
+<meta name="claude:search" content="Carte de Noël surprise animée : une lettre apparaît, puis un billet doré se dévoile pour annoncer un concert. Ambiance peinte, sombre et dorée, avec des pétales.">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--nuit:#0c1424;--encre:#1b2440;--or:#d9b36a;--ivoire:#f3ead7;--rouge:#a3243b;color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:radial-gradient(ellipse at 50% 110%,#5a2338 0,transparent 55%),radial-gradient(ellipse at 15% 0,#24406a 0,transparent 50%),var(--nuit);background-attachment:fixed;color:var(--ivoire);font:1.25rem/1.6 "Cormorant Garamond",Georgia,serif;text-align:center;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+section{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;padding:2rem 1.3rem}
+[hidden]{display:none!important}
+h1,h2{font-family:Italiana,Georgia,serif;font-weight:400;color:var(--or)}
+h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.2}
+p{max-width:32rem}
+.l{opacity:0;animation:encre 1.8s forwards;animation-delay:var(--d)}
+@keyframes encre{from{opacity:0;filter:blur(8px);transform:translateY(8px)}to{opacity:1;filter:none;transform:none}}
+button{font:600 1.15rem "Cormorant Garamond",Georgia,serif;color:var(--ivoire);background:linear-gradient(#a3243b,#6d1428);border:1px solid var(--or);outline:1px solid var(--or);outline-offset:4px;padding:.8rem 2rem;cursor:pointer;margin-top:.6rem}
+button:hover{filter:brightness(1.2)}
+button:focus-visible{outline:3px solid var(--ivoire)}
+#scene{perspective:1200px}
+#billet{width:min(100%,25rem);padding:.6rem;border:1px solid var(--or);background:linear-gradient(160deg,var(--encre),#0a0f1e 65%,#3a1426);box-shadow:0 0 70px #d9b36a55;opacity:0;transition:transform .2s;position:relative;overflow:hidden}
+#billet.on{animation:devoile 3.2s cubic-bezier(.3,.7,.2,1) forwards}
+@keyframes devoile{0%{opacity:0;clip-path:inset(50% 50%);filter:brightness(5)}30%{opacity:1;clip-path:inset(49.6% 0)}100%{opacity:1;clip-path:inset(0 0);filter:brightness(1)}}
+#billet::after{content:"";position:absolute;inset:-50%;background:linear-gradient(110deg,transparent 45%,#ffe7b044 50%,transparent 55%);transform:translateX(-70%);animation:reflet 5s 3s infinite;pointer-events:none}
+@keyframes reflet{60%,100%{transform:translateX(70%)}}
+.cadre{border:1px solid #d9b36a99;padding:2rem 1rem 1.4rem;display:flex;flex-direction:column;align-items:center;gap:.8rem}
+h2{font-size:clamp(2.6rem,13vw,3.8rem);line-height:1.05;letter-spacing:.06em}
+.sous{font-style:italic;font-size:1.6rem}
+.date{font-family:Italiana,Georgia,serif;font-size:clamp(1.7rem,8vw,2.2rem);border-block:1px solid #d9b36a88;width:100%;padding:.6rem 0}
+.ville{font-size:1.7rem;font-weight:600;letter-spacing:.2em}
+.petit{font-size:1rem;color:#cfc6b6}
+.souche{width:100%;border-top:2px dashed #d9b36a88;padding-top:.8rem}
+@media(prefers-reduced-motion:reduce){.l,#billet.on{animation-duration:.01s;animation-delay:0s}#billet::after{display:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<section id="lettre">
+<h1 class="l" style="--d:.3s">Mon frère,</h1>
+<p class="l" style="--d:1.8s">Cette année, je ne voulais pas t’offrir un objet qu’on range dans un tiroir.</p>
+<p class="l" style="--d:4s">Je voulais t’offrir un soir. Un de ceux dont on reparle encore des années après.</p>
+<p class="l" style="--d:6.2s">Il faudra être patient. Mais les plus belles expéditions se préparent longtemps à l’avance.</p>
+<p class="l" style="--d:8.4s">Joyeux Noël. Pour celles et ceux qui viendront après… et surtout pour nous deux.</p>
+<button class="l" style="--d:10s" id="ouvrir">Découvrir mon cadeau</button>
+</section>
+
+<section id="scene" hidden>
+<div id="billet"><div class="cadre">
+<p class="l" style="--d:2.6s">Ton cadeau : des places pour</p>
+<h2 class="l" style="--d:3.3s">CLAIR OBSCUR</h2>
+<p class="l sous" style="--d:4.2s">Le dernier concert</p>
+<p class="l date" style="--d:5.1s">29 juillet 2028</p>
+<p class="l ville" style="--d:6s">PARIS</p>
+<p class="l petit" style="--d:6.6s">Stade de France, Saint-Denis</p>
+<p class="l souche" style="--d:7.4s">Et j’y serai avec toi.</p>
+</div></div>
+<button class="l" style="--d:8.6s" id="revoir">Revivre la surprise</button>
+</section>
+
+<script>
+const $=id=>document.getElementById(id),c=$('c'),x=c.getContext('2d');
+const calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,etincelles=[];
+function taille(){const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0)}
+addEventListener('resize',taille);taille();
+const petales=Array.from({length:calme?0:45},(_,i)=>({x:Math.random()*W,y:Math.random()*H,s:3+Math.random()*5,v:.3+Math.random()*.7,a:Math.random()*7,c:i%3?'#b72d47':'#f3ead7'}));
+function dessine(){
+ x.clearRect(0,0,W,H);
+ for(const p of petales){
+  p.y+=p.v;p.a+=.015;p.x+=Math.sin(p.a)*.6;
+  if(p.y>H+10){p.y=-10;p.x=Math.random()*W}
+  x.globalAlpha=.65;x.fillStyle=p.c;x.beginPath();x.ellipse(p.x,p.y,p.s,p.s*.5*Math.abs(Math.cos(p.a))+1,p.a,0,7);x.fill();
+ }
+ etincelles=etincelles.filter(e=>e.t>0);
+ for(const e of etincelles){
+  e.x+=e.vx;e.y+=e.vy;e.vx*=.97;e.vy=e.vy*.97+.02;e.t-=.008;
+  x.globalAlpha=Math.max(e.t,0);x.fillStyle=e.c;x.beginPath();x.arc(e.x,e.y,e.s,0,7);x.fill();
+ }
+ requestAnimationFrame(dessine);
+}
+dessine();
+function eclat(n){
+ if(calme)return;
+ for(let i=0;i<n;i++){const a=Math.random()*7,v=2+Math.random()*11;
+  etincelles.push({x:W/2,y:H/2,vx:Math.cos(a)*v,vy:Math.sin(a)*v,s:.8+Math.random()*2.5,t:.6+Math.random()*.7,c:['#d9b36a','#ffe7b0','#ffffff','#b72d47'][i%4]})}
+}
+let minuteurs=[];
+function reveler(){
+ $('lettre').hidden=true;$('scene').hidden=false;scrollTo(0,0);
+ const b=$('billet');b.classList.remove('on');void b.offsetWidth;b.classList.add('on');
+ minuteurs.forEach(clearTimeout);
+ minuteurs=[[0,90],[900,260],[3300,160],[6000,120]].map(([t,n])=>setTimeout(eclat,t,n));
+}
+$('ouvrir').onclick=reveler;
+$('revoir').onclick=()=>{$('scene').hidden=true;reveler()};
+const b=$('billet');
+b.onpointermove=e=>{if(calme)return;const r=b.getBoundingClientRect();b.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*12}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*10}deg)`};
+b.onpointerleave=()=>b.style.transform='';
+</script>
+</body>
+</html>
